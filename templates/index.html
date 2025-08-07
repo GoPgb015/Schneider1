@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Schneider Electric Carbon Emission Calculator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Schneider Electric Carbon Emission Calculator</h1>
+        <p>Powered by Schneider Electric Insights</p>
+        <div id="input-section">
+            <table id="input-table">
+                <thead>
+                    <tr>
+                        <th>Scope</th>
+                        <th>Country</th>
+                        <th>Activity</th>
+                        <th>Quantity</th>
+                        <th>Unit</th>
+                        <th>Factor</th>
+                        <th>Description</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="rows"></tbody>
+            </table>
+            <button id="add-row" type="button">Add Row</button>
+        </div>
+        <div id="buttons">
+            <button id="calculate" type="button">Calculate Emissions</button>
+            <button id="clear-all" type="button">Clear All</button>
+        </div>
+        <div id="results">
+            <h2>Calculation Results</h2>
+            <p>Total Emissions: <span id="total">0.00</span> kgCO2e</p>
+            <p>Scope 1: <span id="scope1">0.00</span> kgCO2e</p>
+            <p>Scope 2: <span id="scope2">0.00</span> kgCO2e</p>
+            <p>Scope 3: <span id="scope3">0.00</span> kgCO2e</p>
+        </div>
+    </div>
+    <script type="text/javascript">
+        const activities = {{ activities|tojson|safe }};
+        const scopes = {{ scopes|tojson|safe }};
+        const allFactors = {{ factors|tojson|safe }};
+        const countries = {{ countries|tojson|safe }};
+    </script>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
